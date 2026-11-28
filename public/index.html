@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow SaaS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --bg: #0f172a;
+            --bg-card: #1e293b;
+            --bg-hover: #334155;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --success: #10b981;
+            --danger: #ef4444;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(0, 0, 0, .3);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            padding: 16px 0 24px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 32px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -.5px;
+        }
+        .logo svg {
+            width: 32px;
+            height: 32px;
+        }
+        .logo span {
+            background: linear-gradient(135deg, var(--primary), #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .health {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: .85rem;
+            font-weight: 500;
+            padding: 6px 16px;
+            border-radius: 100px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+        }
+        .health-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #64748b;
+            transition: background .3s;
+        }
+        .health-dot.online {
+            background: var(--success);
+            box-shadow: 0 0 8px rgba(16, 185, 129, .5);
+        }
+        .health-dot.offline {
+            background: var(--danger);
+            box-shadow: 0 0 8px rgba(239, 68, 68, .5);
+        }
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 4px;
+        }
+        .tab {
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: .9rem;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            transition: all .2s;
+            flex: 1;
+            text-align: center;
+            min-width: 100px;
+        }
+        .tab:hover {
+            color: var(--text);
+            background: var(--bg-hover);
+        }
+        .tab.active {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 2px 12px rgba(37, 99, 235, .4);
+        }
+        /* Sections */
+        .section {
+            display: none;
+        }
+        .section.active {
+            display: block;
+        }
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+            transition: transform .2s, box-shadow .2s;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(0,0,0,0.08);
+        }
+        .stat-card {
+            text-align: center;
+            padding: 20px;
+        }
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+        .stat-label {
+            font-size: .85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: .5px;
+        }
+        /* Health dot in cards */
+        .health-dot.small {
+            width: 10px;
+            height: 10px;
+            display: inline-block;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: .9rem;
+            cursor: pointer;
+            border: none;
+            transition: all .2s;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--border);
+            color: var(--text);
+        }
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        /* Responsive */
+        @media (max-width: 640px) {
+            .tabs {
+                flex-direction: column;
+            }
+            .tab {
+                min-width: unset;
+            }
+            .stats {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Tabs -->
+        <div class="tabs" role="tablist">
+            <button class="tab active" data-tab="main" role="tab" aria-selected="true">Main</button>
+            <button class="tab" data-tab="services" role="tab" aria-selected="false">Services</button>
+            <button class="tab" data-tab="logs" role="tab" aria-selected="false">Logs</button>
+        </div>
+
+        <!-- Sections -->
+        <div id="main" class="section active" role="tabpanel">
+            <div class="card stat-card">
+                <div class="stat-value">98.5%</div>
+                <div class="stat-label">Uptime</div>
+                <span class="health-dot online small"></span>
+            </div>
+            <div class="stats">
+                <div class="card stat-card">
+                    <div class="stat-value">1,234</div>
+                    <div class="stat-label">Requests</div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-value">42</div>
+                    <div class="stat-label">Errors</div>
+                    <span class="health-dot offline small"></span>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-value">15</div>
+                    <divclass="stat-label">Services</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="services" class="section" role="tabpanel">
+            <div class="card">
+                <h3>Service Status</h3>
+                <ul class="service-list" id="serviceList">
+                    <li class="service-item"><span>Web Server</span><span class="health-dot online"></span></li>
+                    <li class="service-item"><span>Database</span><span class="health-dot online"></span></li>
+                    <li class="service-item"><span>Cache</span><span class="health-dot offline"></span></li>
+                    <li class="service-item"><span>Queue</span><span class="health-dot online"></span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="logs" class="section" role="tabpanel">
+            <div class="card">
+                <h3>System Logs</h3>
+                <div class="log-container" id="logContainer">
+                    <div class="log-entry log-info">[INFO] System started successfully</div>
+                    <div class="log-entry log-warn">[WARN] High memory usage detected</div>
+                    <div class="log-entry log-error">[ERROR] Database connection timeout</div>
+                    <div class="log-entry log-info">[INFO] Database reconnected</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab switching logic
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                const tabId = this.getAttribute('data-tab');
+                document.querySelectorAll('.tab').forEach(t => {
+                    t.classList.remove('active');
+                    t.setAttribute('aria-selected', 'false');
+                });
+                this.classList.add('active');
+                this.setAttribute('aria-selected', 'true');
+                document.querySelectorAll('.section').forEach(s => {
+                    s.classList.remove('active');
+                });
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Context menu (right-click) prevention on container
+        document.querySelector('.container').addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+        });
+    </script>
+</body>
+</html>
