@@ -1,0 +1,13 @@
+{
+  "name": "taskflow-saas-b36c",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A SaaS project and task management platform featuring user management, project creation and editing, task creation and assignation with due dates and priorities, search and filtering capabilities, and a responsive interface.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "pg": "^8.12.0"
+  }
+}
